@@ -1,17 +1,7 @@
 import { cors } from "@elysiajs/cors";
 import { swagger } from "@elysiajs/swagger";
-import Database from "bun:sqlite";
 import { Elysia } from "elysia";
-import setupDatabase from "./setup";
-import { startup } from "./startup";
-import { databasePath } from "./utils";
-
-if (!(await Bun.file(databasePath).exists())) await setupDatabase();
-
-await startup();
-
-// db should be ready
-const db = new Database(databasePath);
+import { betterAuthView } from "./auth";
 
 const corsOrigin = process.env.CORS_ORIGIN || "*"; // Default to allow all origins
 
@@ -30,6 +20,8 @@ const app = new Elysia()
   )
   .get("/", () => "Hello Elysia and Penticton Robotics!")
   .get("/favicon.ico", () => Bun.file("./assets/favicon.ico"))
+
+  .all("/api/auth/*", betterAuthView)
 
   .listen(3460);
 

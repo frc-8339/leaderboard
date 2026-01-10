@@ -13,7 +13,10 @@ import "@fontsource/ubuntu/700.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
-import App from "./App.tsx";
+import type { RouteObject } from "react-router";
+import { RouterProvider } from "react-router";
+import { createBrowserRouter } from "react-router-dom";
+
 import AppProvider from "./contexts/AppContext.tsx";
 import { api } from "./lib/api";
 
@@ -21,8 +24,38 @@ import { WindowHistoryAdapter } from "use-query-params/adapters/window";
 
 import { colorsTuple, createTheme, MantineProvider } from "@mantine/core";
 import { QueryParamProvider } from "use-query-params";
+import Home from "../pages/Home";
+import Login from "../pages/Login";
+import Settings from "../pages/Settings";
+import Content from "./components/Content.tsx";
 import "./index.css";
 import { useAppState } from "./states/AppState.ts";
+
+const routes: RouteObject[] = [
+  {
+    path: "/",
+    element: <Content />,
+    children: [
+      {
+        path: "/",
+        element: <Home />,
+      },
+      {
+        path: "/login",
+        element: <Login />,
+      },
+      {
+        path: "/settings",
+        element: <Settings />,
+      },
+      // {
+      //   path: "*",
+      //   element: <NotFound />,
+      // },
+    ],
+  },
+];
+const router = createBrowserRouter(routes);
 
 scan({
   enabled: true,
@@ -67,7 +100,7 @@ function Root() {
           <ReactQueryDevtools initialIsOpen={false} />
 
           <AppProvider api={api}>
-            <App />
+            <RouterProvider router={router} />
           </AppProvider>
         </QueryClientProvider>
       </QueryParamProvider>

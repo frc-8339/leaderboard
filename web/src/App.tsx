@@ -2,6 +2,7 @@ import { Stack } from "@mantine/core";
 
 import { useMediaQuery } from "@mantine/hooks";
 
+import LoginForm from "./components/LoginForm";
 import Xd from "./components/Xd";
 import { isMobileQuery } from "./lib/utils";
 
@@ -11,6 +12,7 @@ function App() {
   return (
     <Stack h="100vh" c="primary" p={0}>
       <Xd />
+      <LoginForm />
     </Stack>
   );
 }

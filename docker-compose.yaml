@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pr_leaderboard_db
+    restart: always
+    environment:
+      POSTGRES_USER: pr
+      POSTGRES_PASSWORD: prpassword
+      POSTGRES_DB: pr_leaderboard
+    ports:
+      - "5432:5432"
+    volumes:
+      # Persist data so it survives restarts
+      - ./data/postgres/:/var/lib/postgresql/data
