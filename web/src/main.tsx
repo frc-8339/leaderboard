@@ -24,6 +24,7 @@ import { WindowHistoryAdapter } from "use-query-params/adapters/window";
 
 import { colorsTuple, createTheme, MantineProvider } from "@mantine/core";
 import { QueryParamProvider } from "use-query-params";
+import Dashboard from "../pages/Dashboard";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Settings from "../pages/Settings";
@@ -43,6 +44,10 @@ const routes: RouteObject[] = [
       {
         path: "/login",
         element: <Login />,
+      },
+      {
+        path: "/dashboard",
+        element: <Dashboard />,
       },
       {
         path: "/settings",
