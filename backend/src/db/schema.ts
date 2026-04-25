@@ -20,6 +20,9 @@ export const user = pgTable("user", {
   updatedAt: timestamp("updated_at")
     .$onUpdate(() => new Date())
     .notNull(),
+
+  points: integer("points").default(0).notNull(),
+  role: text("role").default("user").notNull(),
 });
 
 export const session = pgTable(

@@ -21,8 +21,8 @@ export default function Dashboard() {
   }
 
   return (
-    <Stack align="center" h="100vh" justify="center">
-      <Text size="xl">Dashboard</Text>
+    <Stack m="2rem">
+      <Text size="3rem">Dashboard</Text>
 
       <Text>Hello, {session.data.user.name}</Text>
 

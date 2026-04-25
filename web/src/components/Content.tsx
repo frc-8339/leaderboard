@@ -4,7 +4,7 @@ import { ScrollRestoration } from "react-router-dom";
 
 export default function Content() {
   return (
-    <Box c="white" bg="#1e1e1e" mih="100vh">
+    <Box c="white">
       {/* <Button
         bg="#000000"
         style={{
